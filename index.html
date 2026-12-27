@@ -17,6 +17,7 @@
 .career-label{margin:3.5rem 0 1.25rem;color:var(--a);font:700 .72rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}.event.current div:last-child{border-left-color:var(--a);background:linear-gradient(90deg,#9af36d0b,transparent);padding:.25rem 0 .25rem 1.5rem}.event .meta{color:var(--d);font:700 .75rem ui-monospace,monospace;margin:.35rem 0 .8rem}.event ul{margin:.8rem 0;padding-left:1.05rem;color:var(--m);font-size:.9rem}.event li{margin:.3rem 0}.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}.stack-card{border:1px solid var(--line);border-radius:14px;padding:1.25rem;background:var(--s)}.stack-card.ai-stack{grid-column:span 2;background:linear-gradient(105deg,#9af36d12,transparent 48%),var(--s)}.stack-card h3{font-size:1.05rem;margin-bottom:.35rem}.stack-card p{color:var(--m);font-size:.85rem;margin:.3rem 0 .8rem}.stack-card ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}.stack-card li{border:1px solid var(--line);border-radius:7px;color:var(--m);padding:.32rem .5rem;font-size:.8rem}.stack-card .key{border-color:#679e4a;color:var(--t);background:#9af36d10}@media(max-width:760px){.stack-grid{grid-template-columns:1fr}.stack-card.ai-stack{grid-column:auto}}
 .credential-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.credential-group{border-top:1px solid var(--line);padding-top:1rem}.credential-group-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.85rem}.credential-group h3{font-size:1.05rem;margin:0}.credential-count{color:var(--d);font:700 .7rem ui-monospace,monospace}.credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.credential{border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--s);min-height:132px;transition:border-color .2s,transform .2s}.credential:hover{border-color:var(--a);transform:translateY(-2px)}.credential-mark{color:var(--a);font:700 .66rem ui-monospace,monospace;letter-spacing:.08em}.credential h4{font-size:.95rem;line-height:1.3;letter-spacing:-.02em;margin:.65rem 0}.credential p{color:var(--m);font:.76rem ui-monospace,monospace;margin:0;overflow-wrap:anywhere}@media(max-width:760px){.credential-groups,.credentials{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#content">Saltar al contenido</a>
@@ -24,7 +25,7 @@
 <nav class="shell">
 <a class="brand" href="#inicio">rafa<i>.dev</i>
 </a>
-<ul class="links">
+<ul class="links" id="nav-links">
 <li>
 <a href="#perfil">Perfil</a>
 </li>
@@ -41,15 +42,16 @@
 <a href="#contacto">Contacto</a>
 </li>
 </ul>
-<div class="controls"><button class="control" id="theme" type="button" aria-label="Cambiar tema">◐</button></div>
+<div class="controls"><button class="control menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button><button class="control" id="theme" type="button" aria-label="Cambiar tema">◐</button></div>
 </nav>
 </header>
 <main id="content">
 <section class="shell hero" id="inicio">
 <div class="reveal">
 <span class="eyebrow">Rafael Portillo García · Analyst en Accenture</span>
-<h1>AI <em>Engineer</em>.</h1>
+<h1>AI <em>Engineer.</em></h1>
 <p class="lead">Desarrollo soluciones orientadas a <strong>Software Engineering, Artificial Intelligence y DevOps &amp; Cloud</strong>, con foco en backend, automatización y sistemas mantenibles.</p>
+<div class="hero-tags" aria-label="Especialidades"><span>AI &amp; Agents</span><span>Backend</span><span>Cloud &amp; DevOps</span></div>
 <div class="cta">
 <a class="btn primary" href="#proyectos">Ver proyectos ↓</a>
 <a class="btn" href="CV_Rafa.pdf" download>Descargar CV</a>
@@ -255,7 +257,15 @@
 </div>
 <p class="career-label">Experiencia profesional</p>
 <div class="timeline reveal">
-<article class="event current"><div class="date">Nov. 2026<br>— Actualidad</div><div><h3>AI Engineer · Analyst</h3><p class="meta">Accenture · Málaga, España · Híbrido</p></div></article>
+<article class="event current"><div class="date">Nov. 2026<br>— Actualidad</div><div><h3>AI Engineer · Analyst</h3><p class="meta">Accenture · Málaga, España · Híbrido</p>
+<p>Participo en equipos orientados al desarrollo de soluciones agénticas, combinando ingeniería de software, automatización y prácticas de operación de sistemas de IA.</p>
+<ul>
+<li>Desarrollo e implementación de arquitecturas basadas en agentes mediante harnesses agénticos.</li>
+<li>Aplicación de prácticas SDD y buenas prácticas de desarrollo para construir soluciones estructuradas y mantenibles.</li>
+<li>Integración de automatizaciones y prácticas DevOps y LLMOps en el ciclo de desarrollo y entrega de soluciones agénticas.</li>
+</ul>
+<i class="tag">Agentic Systems</i><i class="tag">Agent Harnesses</i><i class="tag">SDD</i><i class="tag">Automation</i><i class="tag">DevOps</i><i class="tag">LLMOps</i>
+</div></article>
 <article class="event"><div class="date">Jun. 2025<br>— Nov. 2026</div><div><h3>DevOps / Programador de Agentes de IA</h3><p class="meta">Roomdoo · Remoto</p><ul><li>Desarrollo de agentes de IA con LangChain y OpenAI integrados en flujos de producción.</li><li>Pipelines CI/CD y automatizaciones con AWS y GitHub Actions.</li><li>Infraestructura como código con Terraform y vectorización automática de bases de conocimiento.</li></ul><i class="tag">Python</i><i class="tag">LangChain</i><i class="tag">OpenAI</i><i class="tag">AWS</i><i class="tag">GitHub Actions</i><i class="tag">Terraform</i></div></article>
 <article class="event"><div class="date">Mar. 2025<br>— Jun. 2025</div><div><h3>DevOps / Programador Full Stack</h3><p class="meta">Zaitec · Remoto</p><ul><li>Desarrollo y despliegue de aplicaciones móviles multiplataforma.</li><li>Integraciones con Firebase y REST APIs.</li><li>Pipelines CI/CD y automatización del ciclo de desarrollo y despliegue con GitHub Actions.</li></ul><i class="tag">Flutter</i><i class="tag">Dart</i><i class="tag">Firebase</i><i class="tag">REST APIs</i><i class="tag">GitHub Actions</i><i class="tag">CI/CD</i></div></article>
 </div>
@@ -335,6 +345,15 @@ const savedTheme=localStorage.getItem('portfolio-theme');
 function setTheme(value){root.dataset.theme=value;theme.setAttribute('aria-label',value==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro');localStorage.setItem('portfolio-theme',value)}
 setTheme(savedTheme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 theme.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+const menuToggle=document.querySelector('#menu-toggle'),navLinks=document.querySelector('#nav-links');
+function closeMenu(){navLinks.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menú'}
+menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';navLinks.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'Cerrar':'Menú'});
+navLinks.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){closeMenu();menuToggle.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
+matchMedia('(min-width: 761px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.querySelectorAll('a').forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}})},{rootMargin:'-15% 0px -50% 0px'});
+navLinks.querySelectorAll('a').forEach(link=>{const section=document.querySelector(link.hash);if(section)navObserver.observe(section)});
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>o.observe(e));document.querySelector('#year').textContent=new Date().getFullYear();
 </script>
 </body>
