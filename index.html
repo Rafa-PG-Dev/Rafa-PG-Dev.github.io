@@ -1,717 +1,360 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-  content="Portfolio de Rafael Portillo García - Desarrollador IA y DevOps / MLOps especializado en automatización, CI/CD e infraestructura en la nube." />
-  <title>Rafael Portillo García - Desarrollador IA y DevOps / MLOps</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Roboto:wght@400;700&display=swap"
-    rel="stylesheet" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
-  <style>
-    :root {
-      --color-primary: #00bcd4;
-      --color-primary-dark: #007a8a;
-      --color-bg-dark: #0f0f0f;
-      --color-bg-light: #fefefe;
-      --color-text-dark: #e0e0e0;
-      --color-text-light: #111;
-      --font-heading: 'Roboto Slab', serif;
-      --font-body: 'Roboto', sans-serif;
-      --shadow-primary: 0 0 20px rgba(0, 188, 212, 0.4);
-      --transition-speed: 0.4s;
-    }
-
-    /* Reset & base */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--color-bg-dark);
-      color: var(--color-text-dark);
-      scroll-behavior: smooth;
-      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
-      min-height: 100vh;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body.light-mode {
-      background-color: var(--color-bg-light);
-      color: var(--color-text-light);
-    }
-
-    /* NAVBAR */
-    nav {
-      background: #111;
-      padding: 18px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1100;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.75);
-      backdrop-filter: saturate(180%) blur(10px);
-      transition: background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
-      font-weight: 600;
-    }
-
-    body.light-mode nav {
-      background: #f9f9f9;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    nav h1 {
-      font-family: var(--font-heading);
-      font-size: 1.75rem;
-      color: inherit;
-      user-select: none;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      transition: color var(--transition-speed);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 28px;
-    }
-
-    nav a {
-      color: inherit;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 1rem;
-      position: relative;
-      padding-bottom: 3px;
-      transition: color 0.3s ease;
-    }
-
-    nav a::after {
-      content: '';
-      position: absolute;
-      width: 0%;
-      height: 2px;
-      bottom: 0;
-      left: 0;
-      background-color: var(--color-primary);
-      transition: width 0.3s ease;
-      border-radius: 2px;
-    }
-
-    nav a:hover,
-    nav a:focus {
-      color: var(--color-primary);
-      outline: none;
-    }
-
-    nav a:hover::after,
-    nav a:focus::after {
-      width: 100%;
-    }
-
-    body.light-mode nav a {
-      color: #444;
-    }
-
-    /* HEADER */
-    header {
-      text-align: center;
-      padding: 96px 24px 72px;
-      background: linear-gradient(135deg, #121212 0%, #1f1f1f 100%);
-      animation: fadeInSlideDown 1.2s ease forwards;
-      transition: background var(--transition-speed) ease;
-      position: relative;
-      overflow: visible;
-    }
-
-    body.light-mode header {
-      background: linear-gradient(135deg, #f4f7f8 0%, #d8dbde 100%);
-    }
-
-    .profile-photo {
-      width: auto;
-      height: 200px;
-      border-radius: 50%;
-      margin-bottom: 26px;
-      box-shadow: var(--shadow-primary);
-      border: 3px solid var(--color-primary);
-      object-fit: cover;
-      filter: drop-shadow(0 4px 6px rgba(0, 188, 212, 0.3));
-      transition: box-shadow var(--transition-speed), border-color var(--transition-speed);
-      cursor: default;
-    }
-
-    body.light-mode .profile-photo {
-      box-shadow: 0 0 10px rgba(0, 188, 212, 0.2);
-      border-color: var(--color-primary-dark);
-      filter: drop-shadow(0 2px 4px rgba(0, 188, 212, 0.15));
-    }
-
-    header h1 {
-      font-family: var(--font-heading);
-      font-size: 3.6rem;
-      margin-bottom: 8px;
-      font-weight: 900;
-      user-select: none;
-      color: var(--color-primary);
-      text-shadow:
-        0 0 10px var(--color-primary),
-        0 0 25px var(--color-primary);
-      animation: pulseGlow 3s ease-in-out infinite alternate;
-      transition: color var(--transition-speed), text-shadow var(--transition-speed);
-    }
-
-    body.light-mode header h1 {
-      color: var(--color-primary-dark);
-      text-shadow:
-        0 0 6px var(--color-primary-dark),
-        0 0 16px var(--color-primary-dark);
-      animation: pulseGlowLight 3s ease-in-out infinite alternate;
-    }
-
-    header p {
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: #ccc;
-      letter-spacing: 0.04em;
-      max-width: 480px;
-      margin: 0 auto;
-      text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
-      transition: color var(--transition-speed);
-    }
-
-    body.light-mode header p {
-      color: #555;
-      text-shadow: none;
-    }
-
-    /* MAIN SECTIONS */
-    main {
-      max-width: 960px;
-      margin: 0 auto 64px;
-      padding: 0 24px;
-    }
-
-    section {
-      margin-bottom: 72px;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 1s ease, transform 1s ease;
-    }
-
-    section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    h2 {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 2.3rem;
-      margin-bottom: 24px;
-      padding-bottom: 8px;
-      border-bottom: 3px solid var(--color-primary);
-      display: inline-block;
-      letter-spacing: 0.04em;
-    }
-
-    body.light-mode h2 {
-      border-color: var(--color-primary-dark);
-    }
-
-    ul {
-      list-style: none;
-      padding-left: 0;
-      font-size: 1.1rem;
-      color: #ddd;
-    }
-
-    body.light-mode ul {
-      color: #333;
-    }
-
-    li {
-      margin-bottom: 14px;
-      line-height: 1.65;
-      letter-spacing: 0.02em;
-      transition: color 0.3s;
-    }
-
-    .projects li {
-      background: #1e1e1e;
-      padding: 24px 28px;
-      border-left: 5px solid var(--color-primary);
-      border-radius: 10px;
-      margin-bottom: 28px;
-      box-shadow: 0 8px 30px rgba(0, 188, 212, 0.15);
-      transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.3s ease;
-      cursor: default;
-    }
-
-    .projects li:hover,
-    .projects li:focus-within {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 35px rgba(0, 188, 212, 0.35);
-      background-color: #262626;
-    }
-
-    body.light-mode .projects li {
-      background: #f6f8fa;
-      border-left-color: var(--color-primary-dark);
-      color: #222;
-      box-shadow: 0 8px 20px rgba(0, 188, 212, 0.12);
-    }
-
-    body.light-mode .projects li:hover,
-    body.light-mode .projects li:focus-within {
-      box-shadow: 0 12px 30px rgba(0, 188, 212, 0.22);
-      background-color: #e2e6ea;
-    }
-
-    .projects li h3 {
-      margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 1.3rem;
-      letter-spacing: 0.03em;
-      color: var(--color-primary);
-      transition: color 0.3s ease;
-    }
-
-    body.light-mode .projects li h3 {
-      color: var(--color-primary-dark);
-    }
-
-    .projects li p {
-      margin-bottom: 12px;
-      font-weight: 400;
-      line-height: 1.5;
-    }
-
-    a {
-      color: var(--color-primary);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.3s ease;
-      cursor: pointer;
-    }
-
-    a:hover,
-    a:focus {
-      text-decoration: underline;
-      outline: none;
-      color: #00acc1;
-    }
-
-    body.light-mode a {
-      color: var(--color-primary-dark);
-    }
-
-    /* FOOTER */
-    footer {
-      background-color: #111;
-      text-align: center;
-      padding: 24px 20px;
-      font-size: 0.95rem;
-      color: #777;
-      letter-spacing: 0.05em;
-      transition: background-color var(--transition-speed), color var(--transition-speed);
-      user-select: none;
-    }
-
-    body.light-mode footer {
-      background-color: #f1f1f1;
-      color: #444;
-    }
-
-    /* BUTTON TOGGLE THEME */
-    #toggle-theme {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--color-primary);
-      border: none;
-      border-radius: 30px;
-      padding: 12px 18px;
-      cursor: pointer;
-      box-shadow: 0 0 18px var(--color-primary);
-      color: white;
-      font-size: 1.25rem;
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
-      z-index: 1600;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #toggle-theme:hover,
-    #toggle-theme:focus {
-      background: #0097a7;
-      box-shadow: 0 0 25px #0097a7;
-      outline: none;
-    }
-
-    /* Animations */
-    @keyframes fadeInSlideDown {
-      0% {
-        opacity: 0;
-        transform: translateY(-40px);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes pulseGlow {
-      0% {
-        text-shadow:
-          0 0 12px var(--color-primary),
-          0 0 35px var(--color-primary);
-      }
-
-      50% {
-        text-shadow:
-          0 0 22px var(--color-primary),
-          0 0 50px var(--color-primary);
-      }
-
-      100% {
-        text-shadow:
-          0 0 12px var(--color-primary),
-          0 0 35px var(--color-primary);
-      }
-    }
-
-    @keyframes pulseGlowLight {
-      0% {
-        text-shadow:
-          0 0 6px var(--color-primary-dark),
-          0 0 15px var(--color-primary-dark);
-      }
-
-      50% {
-        text-shadow:
-          0 0 10px var(--color-primary-dark),
-          0 0 28px var(--color-primary-dark);
-      }
-
-      100% {
-        text-shadow:
-          0 0 6px var(--color-primary-dark),
-          0 0 15px var(--color-primary-dark);
-      }
-    }
-
-    /* Accessibility focus styles */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-      outline-radius: 4px;
-    }
-
-    .lista-habilidades {
-      padding-left: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .lista-habilidades li {
-      position: relative;
-      padding-left: 32px;
-      font-size: 1.1rem;
-      color: #ddd;
-      line-height: 1.7;
-      transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    .lista-habilidades li::before {
-      content: '\f058';
-      /* Ícono de check */
-      font-family: 'Font Awesome 6 Free';
-      font-weight: 900;
-      position: absolute;
-      left: 0;
-      top: 2px;
-      color: var(--color-primary);
-      font-size: 1.1rem;
-    }
-
-    .lista-habilidades li:hover {
-      transform: translateX(4px);
-      color: var(--color-primary);
-    }
-
-    body.light-mode .lista-habilidades li {
-      color: #333;
-    }
-
-    body.light-mode .lista-habilidades li::before {
-      color: var(--color-primary-dark);
-    }
-
-    .descripcion {
-      font-size: 1.2rem;
-      color: #ccc;
-      margin-top: 1rem;
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    .resaltado {
-      color: var(--color-primary);
-      font-weight: 600;
-    }
-
-    .cv-box {
-      background-color: #1a1a1a;
-      border: 1px solid #333;
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
-      color: #fff;
-      max-width: 400px;
-      margin: 3rem auto;
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    body.light-mode .cv-box {
-      background-color: #f0f0f0;
-      /* fondo claro, tipo gris muy claro */
-      color: #222;
-      /* texto oscuro */
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-      border: 1px solid #ccc;
-    }
-
-    .cv-box:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
-    }
-
-    .cv-box h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cv-box p {
-      font-size: 1rem;
-      margin-bottom: 1rem;
-      color: #ccc;
-    }
-
-    .cv-button {
-      display: inline-block;
-      background-color: var(--color-primary, #00bcd4);
-      color: #000;
-      padding: 0.7rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .cv-button:hover {
-      background-color: #00d9ff;
-      transform: scale(1.05);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="Portfolio de Rafael Portillo García, AI Engineer y Analyst en Accenture.">
+<link rel="canonical" href="https://rafa-pg-dev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rafael Portillo García · AI Engineer">
+<meta property="og:description" content="Software Engineering, Artificial Intelligence & DevOps & Cloud.">
+<title>Rafael Portillo García · AI Engineer</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rafael Portillo García","jobTitle":"AI Engineer · Analyst","worksFor":{"@type":"Organization","name":"Accenture"},"url":"https://rafa-pg-dev.github.io/","sameAs":["https://github.com/Rafa-PG-Dev","https://www.linkedin.com/in/rafael-portillo-garc%C3%ADa-01241533a/"]}</script>
+<style>
+:root{--b:#090b10;--s:#111620;--line:#2a3344;--t:#eff2f7;--m:#a5afc0;--d:#778195;--a:#9af36d;--blue:#9bc6ff;--w:1140px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:var(--b);color:var(--t);font:16px/1.6 Inter,ui-sans-serif,system-ui,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 80% 0,#6075ff16,transparent 30rem)}a{color:inherit;text-decoration:none}.shell{width:min(var(--w),calc(100% - 3rem));margin:auto}.skip{position:absolute;top:-5rem;left:1rem;background:var(--a);color:#10150d;padding:.6rem;z-index:5}.skip:focus{top:1rem}.nav{height:70px;position:sticky;top:0;z-index:3;background:#090b10e8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.04em}.brand i,.eyebrow{color:var(--a);font-style:normal}.links{display:flex;gap:1.35rem;margin:0;padding:0;list-style:none;color:var(--m);font-size:.88rem}.links a:hover{color:#fff}h1,h2,h3{line-height:1.04;letter-spacing:-.045em;margin-top:0}.eyebrow{font:700 .72rem/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}.hero{min-height:calc(100vh - 70px);padding:8rem 0 5rem;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:4rem}.hero h1{font-size:clamp(3.5rem,7.2vw,6.8rem);max-width:9ch;margin:.8rem 0 1.4rem}.hero h1 em{font-style:normal;color:var(--a)}.lead{font-size:1.15rem;color:var(--m);max-width:610px}.lead strong{color:var(--t)}.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem}.btn{border:1px solid var(--line);border-radius:9px;padding:.65rem 1rem;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:.88rem;transition:.2s transform}.btn:hover{transform:translateY(-2px);border-color:#68758c}.primary{color:#10150d;background:var(--a);border-color:var(--a)}.role{margin-top:2rem;color:var(--d);font:.8rem ui-monospace,monospace}.role:before{content:"●";color:var(--a);padding-right:.45rem}.terminal{border:1px solid var(--line);border-radius:16px;background:linear-gradient(140deg,#151c28,#0d1118);padding:1rem;box-shadow:0 25px 65px #0003}.bar{display:flex;justify-content:space-between;color:var(--d);font:.68rem ui-monospace,monospace;padding:.1rem .2rem .9rem}.dots{color:#e68a78;letter-spacing:3px}.screen{background:#090b10;border-radius:10px;padding:1.3rem;min-height:260px;font:.84rem/2 ui-monospace,monospace}.screen p{margin:0}.cmd{color:var(--blue)}.prompt{color:var(--a)}.out{color:var(--m);padding-left:1rem}.system{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.75rem}.system div{border:1px solid var(--line);border-radius:8px;padding:.6rem;font-size:.75rem}.system b{display:block;color:var(--d);font-size:.62rem;text-transform:uppercase}.section{padding:6.5rem 0;border-top:1px solid var(--line)}.head{display:grid;grid-template-columns:150px 1fr;gap:2rem;margin-bottom:3rem}h2{font-size:clamp(2.1rem,4vw,3.4rem);max-width:17ch;margin-bottom:1rem}.copy{max-width:670px;color:var(--m)}.grid3,.grid2{display:grid;gap:1rem}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}.card,.project{border:1px solid var(--line);border-radius:15px;background:#111620b8;padding:1.45rem}.card p,.project p{color:var(--m);font-size:.94rem}.number{color:var(--a);font:700 .7rem ui-monospace,monospace}.symbol{font-size:1.5rem;color:var(--blue);margin:1rem 0}.about{max-width:760px;margin-left:auto}.about p{color:var(--m);font-size:1.08rem}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.5rem}.fact{border-left:2px solid var(--a);padding:.8rem;background:#ffffff07;font-size:.88rem}.fact b{display:block}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;color:var(--m);padding:.25rem .5rem;margin:.25rem .15rem 0 0;font:.7rem ui-monospace,monospace}.wide{grid-column:1/-1;background:linear-gradient(110deg,#9bc6ff10,transparent 45%),#111620}.flow{display:flex;align-items:center;gap:.6rem;overflow:auto;padding:.7rem 0}.node{flex:0 0 135px;border:1px solid var(--line);border-radius:8px;padding:.6rem;text-align:center;background:#0b0e14;font:700 .72rem/1.3 ui-monospace,monospace}.arrow{color:var(--a)}.stack{border-top:1px solid var(--line);padding-top:1rem}.stack h3{font-size:1rem}.stack ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}.stack li{border:1px solid var(--line);border-radius:7px;padding:.3rem .5rem;color:var(--m);font-size:.8rem}.note{color:var(--d);font-size:.8rem;margin-top:1.5rem}.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}.project{grid-column:span 6;min-height:290px;display:flex;flex-direction:column}.featured{grid-column:span 12;background:linear-gradient(110deg,#9af36d10,transparent 44%),#111620}.kicker{color:var(--a);font:700 .7rem ui-monospace,monospace;text-transform:uppercase}.project h3{font-size:clamp(1.45rem,3vw,2.2rem);margin:.6rem 0}.project dl{display:grid;grid-template-columns:105px 1fr;gap:.4rem 1rem;color:var(--m);font-size:.84rem}.project dt{color:var(--t);font-weight:700}.project dd{margin:0}.project .btn{margin-top:auto;align-self:start}.timeline{max-width:800px;margin-left:auto}.event{display:grid;grid-template-columns:125px 1fr;gap:1.5rem;padding-bottom:2.3rem}.date{text-align:right;color:var(--d);font:700 .75rem ui-monospace,monospace}.event div:last-child{border-left:1px solid var(--line);padding-left:1.5rem}.event h3{font-size:1.08rem;margin-bottom:.4rem}.event p{color:var(--m);margin:0}.contact{text-align:center;padding:7rem 0}.contact h2,.contact p{margin-left:auto;margin-right:auto}.contact p{color:var(--m);max-width:540px}.contact .cta{justify-content:center}footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--d);font-size:.8rem}.foot{display:flex;justify-content:space-between;gap:1rem}.reveal{opacity:0;transform:translateY(12px);transition:.5s opacity,.5s transform}.reveal.in{opacity:1;transform:none}@media(max-width:760px){.shell{width:min(var(--w),calc(100% - 2rem))}.links{display:none}.hero,.head{grid-template-columns:1fr;gap:1.4rem}.hero{min-height:auto;padding:5rem 0}.section{padding:4.5rem 0}.grid3,.grid2{grid-template-columns:1fr}.projects .project{grid-column:span 12;min-height:0}.system{grid-template-columns:1fr}.event{grid-template-columns:82px 1fr;gap:1rem}.event div:last-child{padding-left:1rem}.project dl{grid-template-columns:1fr;gap:.15rem}.project dd{margin-bottom:.5rem}.foot{flex-direction:column}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+:root[data-theme="light"]{--b:#f7f8fb;--s:#fff;--line:#d8deea;--t:#131823;--m:#4d586b;--d:#657188;--a:#397d16;--blue:#165bb5}html[data-theme="light"] body:before{background:radial-gradient(circle at 80% 0,#5f86ff18,transparent 30rem)}html[data-theme="light"] .nav{background:#f7f8fbe8}html[data-theme="light"] .terminal{background:linear-gradient(140deg,#fff,#edf1f8);box-shadow:0 20px 55px #18223b12}html[data-theme="light"] .screen,html[data-theme="light"] .node{background:#f3f6fa}html[data-theme="light"] .card,html[data-theme="light"] .project{background:#ffffffd9}html[data-theme="light"] .wide,html[data-theme="light"] .featured{background:linear-gradient(110deg,#83c95a1c,transparent 44%),#fff}.controls{display:flex;gap:.45rem}.control{min-width:38px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--t);font:700 .74rem ui-monospace,monospace;cursor:pointer}.control:hover{border-color:var(--a)}a:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.career-label{margin:3.5rem 0 1.25rem;color:var(--a);font:700 .72rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}.event.current div:last-child{border-left-color:var(--a);background:linear-gradient(90deg,#9af36d0b,transparent);padding:.25rem 0 .25rem 1.5rem}.event .meta{color:var(--d);font:700 .75rem ui-monospace,monospace;margin:.35rem 0 .8rem}.event ul{margin:.8rem 0;padding-left:1.05rem;color:var(--m);font-size:.9rem}.event li{margin:.3rem 0}.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}.stack-card{border:1px solid var(--line);border-radius:14px;padding:1.25rem;background:var(--s)}.stack-card.ai-stack{grid-column:span 2;background:linear-gradient(105deg,#9af36d12,transparent 48%),var(--s)}.stack-card h3{font-size:1.05rem;margin-bottom:.35rem}.stack-card p{color:var(--m);font-size:.85rem;margin:.3rem 0 .8rem}.stack-card ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}.stack-card li{border:1px solid var(--line);border-radius:7px;color:var(--m);padding:.32rem .5rem;font-size:.8rem}.stack-card .key{border-color:#679e4a;color:var(--t);background:#9af36d10}@media(max-width:760px){.stack-grid{grid-template-columns:1fr}.stack-card.ai-stack{grid-column:auto}}
+.credential-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.credential-group{border-top:1px solid var(--line);padding-top:1rem}.credential-group-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.85rem}.credential-group h3{font-size:1.05rem;margin:0}.credential-count{color:var(--d);font:700 .7rem ui-monospace,monospace}.credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.credential{border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--s);min-height:132px;transition:border-color .2s,transform .2s}.credential:hover{border-color:var(--a);transform:translateY(-2px)}.credential-mark{color:var(--a);font:700 .66rem ui-monospace,monospace;letter-spacing:.08em}.credential h4{font-size:.95rem;line-height:1.3;letter-spacing:-.02em;margin:.65rem 0}.credential p{color:var(--m);font:.76rem ui-monospace,monospace;margin:0;overflow-wrap:anywhere}@media(max-width:760px){.credential-groups,.credentials{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <nav>
-    <h1>Rafael Portillo</h1>
-    <ul>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-  </nav>
-
-  <header>
-    <img src="Foto.jpg" alt="Foto de Rafael Portillo García" class="profile-photo" />
-    <h1>Rafael Portillo García</h1>
-    <p class="descripcion">
-      <span class="resaltado">Desarrollador IA y DevOps / MLOps</span> |
-      <span class="resaltado">Automatización, CI/CD e Infraestructura Cloud</span>
-    </p>
-
-
-    <!-- 📄 Caja de Descargar CV -->
-    <div class="cv-box" data-aos="fade-up">
-      <h3>¿Quieres saber más?</h3>
-      <p>Puedes descargar mi CV completo aquí:</p>
-      <a href="CV_Rafa.pdf" class="cv-button" download>📄 Descargar CV</a>
-    </div>
-
-  </header>
-
-  <main>
-    <section id="sobre-mi">
-      <h2>Sobre mí</h2>
-      <ul>
-        <li>
-          Soy <strong>Desarrollador IA y DevOps / MLOps</strong> con formación en Desarrollo de Aplicaciones Multiplataforma y un Máster en Inteligencia Artificial y Big Data.
-          Me especializo en el <strong>desarrollo de soluciones de inteligencia artificial</strong>, <strong>automatización de entornos, integración continua (CI/CD)</strong> e <strong>infraestructura como código (IaC)</strong>,
-          buscando optimizar el ciclo completo de desarrollo, despliegue y mantenimiento de soluciones en la nube.
-        </li>
-        <li>
-          Mi trabajo se orienta al <strong>desarrollo de modelos de IA</strong> y la creación de <strong>pipelines de integración y despliegue automatizados</strong>, el uso de <strong>contenedores con Docker y Kubernetes</strong>,
-          y la aplicación de buenas prácticas de <strong>MLOps</strong> para poner modelos de IA en producción de forma fiable y escalable.
-        </li>
-      </ul>
-
-    </section>
-
-    <section id="habilidades">
-      <h2>Habilidades</h2>
-      <ul class="lista-habilidades">
-        <li><strong>Infraestructura y Contenedores:</strong> Docker, Docker Compose, Kubernetes, Helm.</li>
-        <li><strong>CI/CD y Automatización:</strong> Jenkins, GitHub Actions, Bash scripting, Terraform, Ansible.</li>
-        <li><strong>Cloud Computing:</strong> AWS, Azure, Google Cloud Platform.</li>
-        <li><strong>Monitorización y Logging:</strong> Prometheus, Grafana, ELK Stack.</li>
-        <li><strong>MLOps:</strong> MLflow, DVC, integración y despliegue de modelos de IA.</li>
-        <li><strong>Lenguajes de Programación:</strong> Python, Java, Dart, JavaScript.</li>
-        <li><strong>Bases de Datos:</strong> MySQL, PostgreSQL, MongoDB, Firebase.</li>
-        <li><strong>Control de Versiones:</strong> Git y GitHub (flujo GitFlow, ramas y PRs).</li>
-        <li><strong>Entorno de Desarrollo:</strong> Ubuntu (Linux) con automatización mediante ShellScript.</li>
-      </ul>
-
-    </section>
-
-    <section id="proyectos" class="projects">
-      <h2 id="proyectos">Proyectos Destacados</h2>
-      <ul>
-        <li>
-          <h3>Modelo de predicción de coches de segunda mano</h3>
-          <p>Proyecto de predicción de precios de coches de segunda mano mediante <strong>Machine Learning (XGBoost)</strong> y un frontend en Flutter.
-          El entorno fue <strong>contenedorizado con Docker</strong> para facilitar su despliegue y escalabilidad. </p>
-          <p><a href="https://github.com/Rafa-PG-Dev/prediccion_coches.git" target="_blank"
-              rel="noopener noreferrer">Ver en
-              GitHub</a></p>
-        </li>
-        <li>
-          <h3>Aplicación Multiplataforma KPI para la gestión de indicadores académicos</h3>
-          <p>Aplicación multiplataforma con Flutter y Firebase para la gestión de indicadores académicos.
-          Incluyó un <strong>flujo CI/CD con GitHub Actions</strong> para automatizar la construcción y pruebas de la app.</p>
-          <a href="https://github.com/Rafa-PG-Dev/Control_Gr-fico_KPI-s.git" target="_blank"
-            rel="noopener noreferrer">Ver en
-            GitHub</a>
-        </li>
-        <li>
-          <h3>Sistema de control de stock</h3>
-          <p>App móvil de control de stock creada con Flutter, con <strong>automatización de builds y testing</strong> mediante pipelines integrados.
-          Optimizada para entornos productivos con control de versiones y despliegue continuo.</p>
-          <p><a href="https://github.com/Rafa-PG-Dev/Control_stock.git" target="_blank" rel="noopener noreferrer">Ver en
-              GitHub</a></p>
-        </li>
-        <li>
-          <h3>Portfolio Web</h3>
-          <p>Diseño y desarrollo de esta web personal con HTML, CSS y JavaScript.
-          Integración de <strong>despliegue automatizado</strong> con GitHub Pages siguiendo prácticas de CI/CD.</p>
-          <a href="https://github.com/Rafa-PG-Dev/Rafa-PG-Dev.github.io" target="_blank" rel="noopener noreferrer"
-            aria-label="Visitar portfolio web">Visitar en github</a>
-        </li>
-      </ul>
-    </section>
-
-    <section id="contacto">
-      <h2 id="contacto">Contacto</h2>
-      <ul class="contact-info">
-        <li>📧 Email:
-          <a href="mailto:rafaportillog98@gmail.com">
-            rafaportillog98@gmail.com
-          </a>
-        </li>
-        <li>📞 Teléfono:
-          <a href="tel:683527049">
-            +34 683 527 049
-          </a>
-        </li>
-        <li>💼 LinkedIn:
-          <a href="https://www.linkedin.com/in/rafael-portillo-garc%C3%ADa-01241533a/" target="_blank"
-            rel="noopener noreferrer">
-            Rafael Portillo García
-          </a>
-        </li>
-        <li>💻 GitHub:
-          <a href="https://github.com/Rafa-PG-Dev" target="_blank" rel="noopener noreferrer">
-            Rafa-PG-Dev
-          </a>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2025 Rafael Portillo García — Desarrollador IA y DevOps / MLOps. Todos los derechos reservados.
-  </footer>
-
-
-  <button id="toggle-theme" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
-    <i class="fa-solid fa-moon"></i>
-  </button>
-
-  <script>
-
-    const sections = document.querySelectorAll("section");
-
-    const revealOnScroll = () => {
-      const triggerBottom = window.innerHeight * 0.85;
-
-      sections.forEach((section) => {
-        const sectionTop = section.getBoundingClientRect().top;
-
-        if (sectionTop < triggerBottom) {
-          section.classList.add("visible");
-        }
-      });
-    };
-
-    window.addEventListener("scroll", revealOnScroll);
-    window.addEventListener("load", revealOnScroll);
-
-
-    const toggleThemeBtn = document.getElementById("toggle-theme");
-    const body = document.body;
-    const icon = toggleThemeBtn.querySelector("i");
-
-    const setThemeIcon = () => {
-      if (body.classList.contains("light-mode")) {
-        icon.classList.remove("fa-moon");
-        icon.classList.add("fa-sun");
-      } else {
-        icon.classList.remove("fa-sun");
-        icon.classList.add("fa-moon");
-      }
-    };
-
-    toggleThemeBtn.addEventListener("click", () => {
-      body.classList.toggle("light-mode");
-      setThemeIcon();
-    });
-
-    setThemeIcon();
-  </script>
+<a class="skip" href="#content">Saltar al contenido</a>
+<header class="nav">
+<nav class="shell">
+<a class="brand" href="#inicio">rafa<i>.dev</i>
+</a>
+<ul class="links" id="nav-links">
+<li>
+<a href="#perfil">Perfil</a>
+</li>
+<li>
+<a href="#ai">AI Engineering</a>
+</li>
+<li>
+<a href="#proyectos">Proyectos</a>
+</li>
+<li>
+<a href="#certificaciones">Certificaciones</a>
+</li>
+<li>
+<a href="#contacto">Contacto</a>
+</li>
+</ul>
+<div class="controls"><button class="control menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button><button class="control" id="theme" type="button" aria-label="Cambiar tema">◐</button></div>
+</nav>
+</header>
+<main id="content">
+<section class="shell hero" id="inicio">
+<div class="reveal">
+<span class="eyebrow">Rafael Portillo García · Analyst en Accenture</span>
+<h1>AI <em>Engineer.</em></h1>
+<p class="lead">Desarrollo soluciones orientadas a <strong>Software Engineering, Artificial Intelligence y DevOps &amp; Cloud</strong>, con foco en backend, automatización y sistemas mantenibles.</p>
+<div class="hero-tags" aria-label="Especialidades"><span>AI &amp; Agents</span><span>Backend</span><span>Cloud &amp; DevOps</span></div>
+<div class="cta">
+<a class="btn primary" href="#proyectos">Ver proyectos ↓</a>
+<a class="btn" href="CV_Rafa.pdf" download>Descargar CV</a>
+<a class="btn" href="https://github.com/Rafa-PG-Dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div>
+<p class="role">AI Engineer · Analyst</p>
+</div>
+<div class="terminal reveal">
+<div class="bar">
+<span class="dots">● ● ●</span>
+<span>rafa@engineering:~</span>
+</div>
+<div class="screen">
+<p>
+<b class="prompt">$</b> <b class="cmd">profile --summary</b>
+</p>
+<p class="out">software engineering / ai / devops</p>
+<p>
+<b class="prompt">$</b> <b class="cmd">principles</b>
+</p>
+<p class="out">design clearly · automate deliberately · ship reliably</p>
+<p>
+<b class="prompt">$</b> <b class="cmd">current-role</b>
+</p>
+<p class="out">Analyst @ Accenture</p>
+</div>
+<div class="system">
+<div>
+<b>Focus</b>Backend</div>
+<div>
+<b>Practice</b>AI Engineering</div>
+<div>
+<b>Delivery</b>DevOps & Cloud</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">01 / Focus</span>
+<div>
+<h2>La ingeniería es el punto de partida.</h2>
+<p class="copy">Una práctica que conecta desarrollo de software, IA aplicada y operaciones para diseñar soluciones completas: desde la lógica de negocio hasta la entrega.</p>
+</div>
+</div>
+<div class="grid3 reveal">
+<article class="card">
+<span class="number">01</span>
+<div class="symbol">⌘</div>
+<h3>Software Engineering</h3>
+<p>Backend, APIs, datos y fundamentos para construir software fiable.</p>
+</article>
+<article class="card">
+<span class="number">02</span>
+<div class="symbol">✦</div>
+<h3>Artificial Intelligence</h3>
+<p>Modelos predictivos, integración de IA y exploración de sistemas basados en LLMs.</p>
+</article>
+<article class="card">
+<span class="number">03</span>
+<div class="symbol">⌁</div>
+<h3>DevOps & Cloud</h3>
+<p>Contenedores, CI/CD e infraestructura como base de entregas repetibles.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section" id="perfil">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">02 / Profile</span>
+<h2>Curiosidad técnica, foco en producto.</h2>
+</div>
+<div class="about reveal">
+<p>Mi formación combina Desarrollo de Aplicaciones Multiplataforma con un Máster en Inteligencia Artificial y Big Data. Actualmente trabajo como Analyst en Accenture y continúo desarrollando mi perfil en software moderno, IA aplicada y automatización.</p>
+<p>Trabajo desde una perspectiva pragmática: comprender el problema, modelar una solución clara y automatizar lo repetible. La tecnología debe aportar valor, no complejidad innecesaria.</p>
+<div class="facts">
+<div class="fact">
+<b>Formación</b>DAM · IA & Big Data</div>
+<div class="fact">
+<b>Orientación</b>Software, IA & automatización</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="ai">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">03 / AI Native</span>
+<div>
+<h2>IA integrada con criterio de ingeniería.</h2>
+<p class="copy">AI Native describe la dirección de mi trabajo: software donde la IA es una capacidad útil, observable y bien integrada. Separa evidencia demostrable de áreas de aprendizaje.</p>
+</div>
+</div>
+<div class="grid2 reveal">
+<article class="card">
+<span class="eyebrow">Demostrable</span>
+<h3>ML aplicado</h3>
+<p>Proyecto público de predicción de precios de vehículos con XGBoost, Flutter y Docker.</p>
+<i class="tag">XGBoost</i>
+<i class="tag">Python</i>
+<i class="tag">Docker</i>
+</article>
+<article class="card">
+<span class="eyebrow">En desarrollo</span>
+<h3>LLMs & Agentic Systems</h3>
+<p>Profundizando en integración de LLMs, flujos agentivos y automatización inteligente; no se presenta como experiencia de producción.</p>
+<i class="tag">LLM integration</i>
+<i class="tag">AI agents</i>
+<i class="tag">Automation</i>
+</article>
+<article class="card wide">
+<span class="eyebrow">Patrón de diseño objetivo</span>
+<h3>De la intención al servicio operable</h3>
+<p>Esquema conceptual, no una arquitectura desplegada específica.</p>
+<div class="flow">
+<div class="node">User / Product</div>
+<i class="arrow">→</i>
+<div class="node">Backend API<br>& guardrails</div>
+<i class="arrow">→</i>
+<div class="node">LLM / agents</div>
+<i class="arrow">→</i>
+<div class="node">Tools & data</div>
+<i class="arrow">→</i>
+<div class="node">Logs & evaluation</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">04 / Stack</span>
+<div>
+<h2>Tecnología con contexto, no porcentajes.</h2>
+<p class="copy">Un stack organizado por dominio de trabajo y contexto técnico. Sin porcentajes: las tecnologías se presentan por el papel que desempeñan en proyectos, experiencia y aprendizaje continuo.</p>
+</div>
+</div>
+<div class="stack-grid reveal">
+<article class="stack-card"><span class="number">01 / CORE</span><h3>Backend &amp; Programming</h3><p>Construcción de servicios, lógica de aplicación e integraciones.</p><ul><li>Python</li><li>Java</li><li>JavaScript</li><li>Dart</li><li>SQL</li><li class="key">REST APIs</li></ul></article>
+<article class="stack-card ai-stack"><span class="number">02 / AI ENGINEERING</span><h3>AI &amp; Generative AI</h3><p>Machine Learning aplicado, IA generativa, agentes y automatización inteligente.</p><ul><li>Artificial Intelligence</li><li>Machine Learning</li><li>XGBoost</li><li>Generative AI</li><li class="key">LLMs</li><li class="key">OpenAI</li><li class="key">LangChain</li><li class="key">AI Agents</li><li>Agentic Systems</li><li>AI Automation</li><li>Knowledge Vectorization</li></ul></article>
+<article class="stack-card"><span class="number">03 / DATA</span><h3>Databases &amp; Data</h3><p>Persistencia relacional, NoSQL y tecnologías de datos.</p><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li class="key">Neo4j</li><li>Firebase</li></ul></article>
+<article class="stack-card"><span class="number">04 / DELIVERY</span><h3>DevOps, Automation &amp; CI/CD</h3><p>Automatización de la entrega y operaciones de desarrollo.</p><ul><li class="key">Docker</li><li>Docker Compose</li><li class="key">GitHub Actions</li><li>GitLab CI/CD</li><li>Jenkins</li><li>CI/CD Pipelines</li><li>Workflow Automation</li><li>Infrastructure as Code</li></ul></article>
+<article class="stack-card"><span class="number">05 / PLATFORM</span><h3>Cloud &amp; Infrastructure</h3><p>Entornos cloud, infraestructura y sistemas.</p><ul><li class="key">AWS</li><li class="key">Terraform</li><li class="key">Cloudflare</li><li>Azure</li><li>Google Cloud</li><li>Linux</li><li>Bash</li></ul></article>
+<article class="stack-card"><span class="number">06 / MODEL OPS</span><h3>MLOps &amp; Data Engineering</h3><p>Ciclo de vida, experimentación y entrega de modelos.</p><ul><li>MLflow</li><li>DVC</li><li>Model Lifecycle</li><li>Experiment Tracking</li><li>Data Pipelines</li><li>Model Deployment</li></ul></article>
+<article class="stack-card"><span class="number">07 / APPS</span><h3>Mobile &amp; Application Development</h3><p>Aplicaciones multiplataforma e integración de servicios.</p><ul><li>Flutter</li><li>Dart</li><li>Firebase</li></ul></article>
+<article class="stack-card"><span class="number">08 / WORKFLOW</span><h3>Tools &amp; Environment</h3><p>Herramientas y entorno de desarrollo.</p><ul><li>Git</li><li>Linux</li><li>Bash</li><li>Cloud tooling</li><li>Development workflows</li></ul></article>
+</div>
+</div>
+</section>
+<section class="section" id="proyectos">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">05 / Selected work</span>
+<div>
+<h2>Proyectos públicos seleccionados.</h2>
+<p class="copy">Casos basados en la información disponible en los repositorios públicos; no se atribuyen métricas o demos no documentadas.</p>
+</div>
+</div>
+<div class="projects reveal">
+<article class="project featured">
+<span class="kicker">Machine learning · Docker</span>
+<h3>Predicción de precios de coches</h3>
+<p>Aplicación para estimar precios de vehículos de segunda mano. Combina XGBoost, un frontend Flutter y un entorno Docker.</p>
+<dl>
+<dt>Problema</dt>
+<dd>Estimar precios de coches de segunda mano.</dd>
+<dt>Solución</dt>
+<dd>Modelo de Machine Learning con XGBoost y aplicación Flutter.</dd>
+<dt>Decisión</dt>
+<dd>Docker para un entorno reproducible.</dd>
+</dl>
+<a class="btn" href="https://github.com/Rafa-PG-Dev/prediccion_coches" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+</article>
+<article class="project">
+<span class="kicker">Flutter · Firebase</span>
+<h3>Control gráfico de KPI</h3>
+<p>Aplicación de control visual mediante gráficos de parámetros KPI, desarrollada principalmente en Dart.</p>
+<i class="tag">Flutter</i>
+<i class="tag">Firebase</i>
+<a class="btn" href="https://github.com/Rafa-PG-Dev/Control_Gr-fico_KPI-s" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+</article>
+<article class="project">
+<span class="kicker">Mobile development</span>
+<h3>Control de stock</h3>
+<p>Sistema de gestión de stock para empresas, desarrollado principalmente con Dart.</p>
+<i class="tag">Flutter</i>
+<i class="tag">Dart</i>
+<a class="btn" href="https://github.com/Rafa-PG-Dev/Control_stock" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+</article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">06 / Path</span>
+<div>
+<h2>Experiencia y formación.</h2>
+<p class="copy">Trayectoria profesional en software, IA aplicada, automatización e infraestructura; ordenada de más reciente a más antigua.</p>
+</div>
+</div>
+<p class="career-label">Experiencia profesional</p>
+<div class="timeline reveal">
+<article class="event current"><div class="date">Nov. 2026<br>— Actualidad</div><div><h3>AI Engineer · Analyst</h3><p class="meta">Accenture · Málaga, España · Híbrido</p>
+<p>Participo en equipos orientados al desarrollo de soluciones agénticas, combinando ingeniería de software, automatización y prácticas de operación de sistemas de IA.</p>
+<ul>
+<li>Desarrollo e implementación de arquitecturas basadas en agentes mediante harnesses agénticos.</li>
+<li>Aplicación de prácticas SDD y buenas prácticas de desarrollo para construir soluciones estructuradas y mantenibles.</li>
+<li>Integración de automatizaciones y prácticas DevOps y LLMOps en el ciclo de desarrollo y entrega de soluciones agénticas.</li>
+</ul>
+<i class="tag">Agentic Systems</i><i class="tag">Agent Harnesses</i><i class="tag">SDD</i><i class="tag">Automation</i><i class="tag">DevOps</i><i class="tag">LLMOps</i>
+</div></article>
+<article class="event"><div class="date">Jun. 2025<br>— Nov. 2026</div><div><h3>DevOps / Programador de Agentes de IA</h3><p class="meta">Roomdoo · Remoto</p><ul><li>Desarrollo de agentes de IA con LangChain y OpenAI integrados en flujos de producción.</li><li>Pipelines CI/CD y automatizaciones con AWS y GitHub Actions.</li><li>Infraestructura como código con Terraform y vectorización automática de bases de conocimiento.</li></ul><i class="tag">Python</i><i class="tag">LangChain</i><i class="tag">OpenAI</i><i class="tag">AWS</i><i class="tag">GitHub Actions</i><i class="tag">Terraform</i></div></article>
+<article class="event"><div class="date">Mar. 2025<br>— Jun. 2025</div><div><h3>DevOps / Programador Full Stack</h3><p class="meta">Zaitec · Remoto</p><ul><li>Desarrollo y despliegue de aplicaciones móviles multiplataforma.</li><li>Integraciones con Firebase y REST APIs.</li><li>Pipelines CI/CD y automatización del ciclo de desarrollo y despliegue con GitHub Actions.</li></ul><i class="tag">Flutter</i><i class="tag">Dart</i><i class="tag">Firebase</i><i class="tag">REST APIs</i><i class="tag">GitHub Actions</i><i class="tag">CI/CD</i></div></article>
+</div>
+<p class="career-label">Formación académica</p>
+<div class="grid2 reveal"><article class="card"><h3>Máster en Big Data e Inteligencia Artificial</h3><p>UDIMA · Finalizado</p></article><article class="card"><h3>Desarrollo de Aplicaciones Multiplataforma (DAM)</h3><p>MEDAC</p></article></div>
+</div>
+</section>
+<section class="section" id="certificaciones">
+<div class="shell">
+<div class="head reveal">
+<span class="eyebrow">07 / Certifications</span>
+<div>
+<h2>Certificaciones y acreditaciones.</h2>
+<p class="copy">Credenciales y badges obtenidos en formación técnica y plataformas profesionales. Se conservan los nombres oficiales y los identificadores disponibles.</p>
+</div>
+</div>
+<div class="credential-groups reveal">
+<section class="credential-group"><div class="credential-group-head"><h3>AI &amp; Agentic Systems</h3><span class="credential-count">8 CREDENCIALES</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">UDACITY · DECEMBER 2026</span><h4>AI Agents with LangChain and LangGraph</h4><p><a href="https://www.udacity.com/certificate/e/c604bff5-e1cc-4a41-81f4-91271d0b46e7" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>LangChain Agentic AI Fundamentals</h4><p><a href="https://www.udacity.com/certificate/e/7221f364-b60f-405e-adc4-1c12421aeccf" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>Model Context Protocol (MCP)</h4><p><a href="https://www.udacity.com/certificate/e/57c6c1b1-85d3-4b69-b4aa-9d015afd28a6" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>Generative AI Fundamentals</h4><p><a href="https://www.udacity.com/certificate/e/eb63ce34-94e8-4aa3-81df-e9d38c6a81a8" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">SKILLSOFT · NOVEMBER 2026</span><h4>Generative AI APIs for Practical Applications: An Introduction</h4><p>ID · 200094383</p></article>
+<article class="credential"><span class="credential-mark">AWS · JUNE 2026</span><h4>AWS Generative AI Architect - Cloud Quest Certification Badge</h4></article>
+<article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Generative AI Practitioner – Cloud Quest Certification Badge</h4><p>ID · 7d562fc3-3909-4552-8960-f5805437b836</p></article>
+<article class="credential"><span class="credential-mark">UDACITY · OCTOBER 2026</span><h4>Agentic Thinking 101</h4></article>
+</div></section>
+<section class="credential-group"><div class="credential-group-head"><h3>Machine Learning &amp; MLOps</h3><span class="credential-count">3 CREDENCIALES</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>LLMOps: Building Real-World Applications With Large Language Models</h4><p><a href="https://www.udacity.com/certificate/e/61b5eecb-3855-4a87-80aa-6b03b022ce48" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">SKILLSOFT · NOVEMBER 2026</span><h4>Cloud Computing and MLOps: Introduction to MLOps</h4><p>ID · 201811505</p></article>
+<article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Machine Learning - Cloud Quest Certification Badge</h4></article>
+</div></section>
+<section class="credential-group"><div class="credential-group-head"><h3>Security &amp; AI Governance</h3><span class="credential-count">1 CREDENCIAL</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">AWS · NOVEMBER 2026</span><h4>Security, Compliance, and Governance for AI Solutions</h4></article>
+</div></section>
+<section class="credential-group"><div class="credential-group-head"><h3>Cloud &amp; AWS</h3><span class="credential-count">4 CREDENCIALES</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Serverless Developer - Cloud Quest Certification Badge</h4></article>
+<article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Networking Practitioner – Cloud Quest Certification Badge</h4><p>ID · 7f0c6b44-e4f8-4d11-9370-1ede2b404cb7</p></article>
+<article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Solutions Architect - Cloud Quest Training Badge</h4></article>
+<article class="credential"><span class="credential-mark">AWS · JUNE 2025</span><h4>AWS Cloud Quest: Cloud Practitioner</h4></article>
+</div></section>
+<section class="credential-group"><div class="credential-group-head"><h3>Graph Databases &amp; Neo4j</h3><span class="credential-count">2 CREDENCIALES</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">NEO4J · NOVEMBER 2026</span><h4>Graph Data Modeling Fundamentals</h4><p>ID · eedcbecb-3cbb-4710-ac5d-978fa4e469c1</p></article>
+<article class="credential"><span class="credential-mark">NEO4J · NOVEMBER 2026</span><h4>Cypher Fundamentals</h4><p>ID · 9abf238e-38fc-4747-bdea-96b57285efc5</p></article>
+</div></section>
+<section class="credential-group"><div class="credential-group-head"><h3>Emerging Technologies</h3><span class="credential-count">1 CREDENCIAL</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">UDACITY · OCTOBER 2026</span><h4>TQ Physical AI</h4></article>
+</div></section>
+<section class="credential-group"><div class="credential-group-head"><h3>Programming &amp; Software Development</h3><span class="credential-count">1 CREDENCIAL</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">OPENEDG PYTHON INSTITUTE</span><h4>Programming Essentials in Python</h4></article>
+</div></section>
+</div>
+</div>
+</section>
+<section class="shell contact reveal" id="contacto">
+<span class="eyebrow">08 / Contact</span>
+<h2>Hablemos de lo que quieres construir.</h2>
+<p>Puedes encontrarme en GitHub y LinkedIn, o escribirme directamente por correo.</p>
+<div class="cta">
+<a class="btn primary" href="mailto:rafaportillog98@gmail.com">Escribir un email</a>
+<a class="btn" href="https://www.linkedin.com/in/rafael-portillo-garc%C3%ADa-01241533a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a class="btn" href="https://github.com/Rafa-PG-Dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a class="btn" href="CV_Rafa.pdf" download>CV en PDF ↓</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="shell foot">
+<span>© <span id="year">
+</span> Rafael Portillo García</span>
+<span>Diseñado y desarrollado para la web abierta</span>
+</div>
+</footer>
+<script>
+const root=document.documentElement,theme=document.querySelector('#theme');
+const savedTheme=localStorage.getItem('portfolio-theme');
+function setTheme(value){root.dataset.theme=value;theme.setAttribute('aria-label',value==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro');localStorage.setItem('portfolio-theme',value)}
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+theme.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+const menuToggle=document.querySelector('#menu-toggle'),navLinks=document.querySelector('#nav-links');
+function closeMenu(){navLinks.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menú'}
+menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';navLinks.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'Cerrar':'Menú'});
+navLinks.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){closeMenu();menuToggle.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
+matchMedia('(min-width: 761px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.querySelectorAll('a').forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})}})},{rootMargin:'-15% 0px -50% 0px'});
+navLinks.querySelectorAll('a').forEach(link=>{const section=document.querySelector(link.hash);if(section)navObserver.observe(section)});
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>o.observe(e));document.querySelector('#year').textContent=new Date().getFullYear();
+</script>
 </body>
-
 </html>
