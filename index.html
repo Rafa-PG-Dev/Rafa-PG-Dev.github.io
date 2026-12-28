@@ -20,41 +20,42 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#content">Saltar al contenido</a>
+<a class="skip" href="#content" data-i18n="text.1">Saltar al contenido</a>
 <header class="nav">
 <nav class="shell">
 <a class="brand" href="#inicio">rafa<i>.dev</i>
 </a>
 <ul class="links" id="nav-links">
 <li>
-<a href="#perfil">Perfil</a>
+<a href="#perfil" data-i18n="text.2">Perfil</a>
 </li>
 <li>
 <a href="#ai">AI Engineering</a>
 </li>
 <li>
-<a href="#proyectos">Proyectos</a>
+<a href="#proyectos" data-i18n="text.3">Proyectos</a>
 </li>
 <li>
-<a href="#certificaciones">Certificaciones</a>
+<a href="#certificaciones" data-i18n="text.4">Certificaciones</a>
 </li>
 <li>
-<a href="#contacto">Contacto</a>
+<a href="#contacto" data-i18n="text.5">Contacto</a>
 </li>
 </ul>
-<div class="controls"><button class="control menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button><button class="control" id="theme" type="button" aria-label="Cambiar tema">◐</button></div>
+<div class="controls"><button class="control menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button><label class="sr-only" for="language">Idioma / Language</label><select class="control language-select" id="language"><option value="es" lang="es">ES</option><option value="en" lang="en">EN</option></select><button class="control" id="theme" type="button" aria-label="Cambiar tema">◐</button></div>
 </nav>
 </header>
+<span class="sr-only" id="language-status" role="status" aria-live="polite"></span>
 <main id="content">
 <section class="shell hero" id="inicio">
 <div class="reveal">
-<span class="eyebrow">Rafael Portillo García · Analyst en Accenture</span>
+<span class="eyebrow" data-i18n="text.6">Rafael Portillo García · Analyst en Accenture</span>
 <h1>AI <em>Engineer.</em></h1>
-<p class="lead">Desarrollo soluciones orientadas a <strong>Software Engineering, Artificial Intelligence y DevOps &amp; Cloud</strong>, con foco en backend, automatización y sistemas mantenibles.</p>
+<p class="lead" data-i18n="text.7">Desarrollo soluciones orientadas a <strong>Software Engineering, Artificial Intelligence y DevOps &amp; Cloud</strong>, con foco en backend, automatización y sistemas mantenibles.</p>
 <div class="hero-tags" aria-label="Especialidades"><span>AI &amp; Agents</span><span>Backend</span><span>Cloud &amp; DevOps</span></div>
 <div class="cta">
-<a class="btn primary" href="#proyectos">Ver proyectos ↓</a>
-<a class="btn" href="CV_Rafa.pdf" download>Descargar CV</a>
+<a class="btn primary" href="#proyectos" data-i18n="text.8">Ver proyectos ↓</a>
+<a class="btn" href="CV_Rafa.pdf" download data-i18n="text.9">Descargar CV</a>
 <a class="btn" href="https://github.com/Rafa-PG-Dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </div>
 <p class="role">AI Engineer · Analyst</p>
@@ -93,8 +94,8 @@
 <div class="head reveal">
 <span class="eyebrow">01 / Focus</span>
 <div>
-<h2>La ingeniería es el punto de partida.</h2>
-<p class="copy">Una práctica que conecta desarrollo de software, IA aplicada y operaciones para diseñar soluciones completas: desde la lógica de negocio hasta la entrega.</p>
+<h2 data-i18n="text.10">La ingeniería es el punto de partida.</h2>
+<p class="copy" data-i18n="text.11">Una práctica que conecta desarrollo de software, IA aplicada y operaciones para diseñar soluciones completas: desde la lógica de negocio hasta la entrega.</p>
 </div>
 </div>
 <div class="grid3 reveal">
@@ -102,19 +103,19 @@
 <span class="number">01</span>
 <div class="symbol">⌘</div>
 <h3>Software Engineering</h3>
-<p>Backend, APIs, datos y fundamentos para construir software fiable.</p>
+<p data-i18n="text.12">Backend, APIs, datos y fundamentos para construir software fiable.</p>
 </article>
 <article class="card">
 <span class="number">02</span>
 <div class="symbol">✦</div>
 <h3>Artificial Intelligence</h3>
-<p>Modelos predictivos, integración de IA y exploración de sistemas basados en LLMs.</p>
+<p data-i18n="text.13">Modelos predictivos, integración de IA y exploración de sistemas basados en LLMs.</p>
 </article>
 <article class="card">
 <span class="number">03</span>
 <div class="symbol">⌁</div>
 <h3>DevOps & Cloud</h3>
-<p>Contenedores, CI/CD e infraestructura como base de entregas repetibles.</p>
+<p data-i18n="text.14">Contenedores, CI/CD e infraestructura como base de entregas repetibles.</p>
 </article>
 </div>
 </div>
@@ -123,16 +124,16 @@
 <div class="shell">
 <div class="head reveal">
 <span class="eyebrow">02 / Profile</span>
-<h2>Curiosidad técnica, foco en producto.</h2>
+<h2 data-i18n="text.15">Curiosidad técnica, foco en producto.</h2>
 </div>
 <div class="about reveal">
-<p>Mi formación combina Desarrollo de Aplicaciones Multiplataforma con un Máster en Inteligencia Artificial y Big Data. Actualmente trabajo como Analyst en Accenture y continúo desarrollando mi perfil en software moderno, IA aplicada y automatización.</p>
-<p>Trabajo desde una perspectiva pragmática: comprender el problema, modelar una solución clara y automatizar lo repetible. La tecnología debe aportar valor, no complejidad innecesaria.</p>
+<p data-i18n="text.16">Mi formación combina Desarrollo de Aplicaciones Multiplataforma con un Máster en Inteligencia Artificial y Big Data. Actualmente trabajo como Analyst en Accenture y continúo desarrollando mi perfil en software moderno, IA aplicada y automatización.</p>
+<p data-i18n="text.17">Trabajo desde una perspectiva pragmática: comprender el problema, modelar una solución clara y automatizar lo repetible. La tecnología debe aportar valor, no complejidad innecesaria.</p>
 <div class="facts">
 <div class="fact">
-<b>Formación</b>DAM · IA & Big Data</div>
+<b data-i18n="text.18">Formación</b><span data-i18n="text.20">DAM · IA & Big Data</span></div>
 <div class="fact">
-<b>Orientación</b>Software, IA & automatización</div>
+<b data-i18n="text.19">Orientación</b><span data-i18n="text.21">Software, IA & automatización</span></div>
 </div>
 </div>
 </div>
@@ -142,31 +143,31 @@
 <div class="head reveal">
 <span class="eyebrow">03 / AI Native</span>
 <div>
-<h2>IA integrada con criterio de ingeniería.</h2>
-<p class="copy">AI Native describe la dirección de mi trabajo: software donde la IA es una capacidad útil, observable y bien integrada. Separa evidencia demostrable de áreas de aprendizaje.</p>
+<h2 data-i18n="text.22">IA integrada con criterio de ingeniería.</h2>
+<p class="copy" data-i18n="text.23">AI Native describe la dirección de mi trabajo: software donde la IA es una capacidad útil, observable y bien integrada. Separa evidencia demostrable de áreas de aprendizaje.</p>
 </div>
 </div>
 <div class="grid2 reveal">
 <article class="card">
-<span class="eyebrow">Demostrable</span>
-<h3>ML aplicado</h3>
-<p>Proyecto público de predicción de precios de vehículos con XGBoost, Flutter y Docker.</p>
+<span class="eyebrow" data-i18n="text.24">Demostrable</span>
+<h3 data-i18n="text.25">ML aplicado</h3>
+<p data-i18n="text.26">Proyecto público de predicción de precios de vehículos con XGBoost, Flutter y Docker.</p>
 <i class="tag">XGBoost</i>
 <i class="tag">Python</i>
 <i class="tag">Docker</i>
 </article>
 <article class="card">
-<span class="eyebrow">En desarrollo</span>
+<span class="eyebrow" data-i18n="text.27">En desarrollo</span>
 <h3>LLMs & Agentic Systems</h3>
-<p>Profundizando en integración de LLMs, flujos agentivos y automatización inteligente; no se presenta como experiencia de producción.</p>
+<p data-i18n="text.28">Profundizando en integración de LLMs, flujos agentivos y automatización inteligente; no se presenta como experiencia de producción.</p>
 <i class="tag">LLM integration</i>
 <i class="tag">AI agents</i>
 <i class="tag">Automation</i>
 </article>
 <article class="card wide">
-<span class="eyebrow">Patrón de diseño objetivo</span>
-<h3>De la intención al servicio operable</h3>
-<p>Esquema conceptual, no una arquitectura desplegada específica.</p>
+<span class="eyebrow" data-i18n="text.29">Patrón de diseño objetivo</span>
+<h3 data-i18n="text.30">De la intención al servicio operable</h3>
+<p data-i18n="text.31">Esquema conceptual, no una arquitectura desplegada específica.</p>
 <div class="flow">
 <div class="node">User / Product</div>
 <i class="arrow">→</i>
@@ -187,19 +188,19 @@
 <div class="head reveal">
 <span class="eyebrow">04 / Stack</span>
 <div>
-<h2>Tecnología con contexto, no porcentajes.</h2>
-<p class="copy">Un stack organizado por dominio de trabajo y contexto técnico. Sin porcentajes: las tecnologías se presentan por el papel que desempeñan en proyectos, experiencia y aprendizaje continuo.</p>
+<h2 data-i18n="text.32">Tecnología con contexto, no porcentajes.</h2>
+<p class="copy" data-i18n="text.33">Un stack organizado por dominio de trabajo y contexto técnico. Sin porcentajes: las tecnologías se presentan por el papel que desempeñan en proyectos, experiencia y aprendizaje continuo.</p>
 </div>
 </div>
 <div class="stack-grid reveal">
-<article class="stack-card"><span class="number">01 / CORE</span><h3>Backend &amp; Programming</h3><p>Construcción de servicios, lógica de aplicación e integraciones.</p><ul><li>Python</li><li>Java</li><li>JavaScript</li><li>Dart</li><li>SQL</li><li class="key">REST APIs</li></ul></article>
-<article class="stack-card ai-stack"><span class="number">02 / AI ENGINEERING</span><h3>AI &amp; Generative AI</h3><p>Machine Learning aplicado, IA generativa, agentes y automatización inteligente.</p><ul><li>Artificial Intelligence</li><li>Machine Learning</li><li>XGBoost</li><li>Generative AI</li><li class="key">LLMs</li><li class="key">OpenAI</li><li class="key">LangChain</li><li class="key">AI Agents</li><li>Agentic Systems</li><li>AI Automation</li><li>Knowledge Vectorization</li></ul></article>
-<article class="stack-card"><span class="number">03 / DATA</span><h3>Databases &amp; Data</h3><p>Persistencia relacional, NoSQL y tecnologías de datos.</p><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li class="key">Neo4j</li><li>Firebase</li></ul></article>
-<article class="stack-card"><span class="number">04 / DELIVERY</span><h3>DevOps, Automation &amp; CI/CD</h3><p>Automatización de la entrega y operaciones de desarrollo.</p><ul><li class="key">Docker</li><li>Docker Compose</li><li class="key">GitHub Actions</li><li>GitLab CI/CD</li><li>Jenkins</li><li>CI/CD Pipelines</li><li>Workflow Automation</li><li>Infrastructure as Code</li></ul></article>
-<article class="stack-card"><span class="number">05 / PLATFORM</span><h3>Cloud &amp; Infrastructure</h3><p>Entornos cloud, infraestructura y sistemas.</p><ul><li class="key">AWS</li><li class="key">Terraform</li><li class="key">Cloudflare</li><li>Azure</li><li>Google Cloud</li><li>Linux</li><li>Bash</li></ul></article>
-<article class="stack-card"><span class="number">06 / MODEL OPS</span><h3>MLOps &amp; Data Engineering</h3><p>Ciclo de vida, experimentación y entrega de modelos.</p><ul><li>MLflow</li><li>DVC</li><li>Model Lifecycle</li><li>Experiment Tracking</li><li>Data Pipelines</li><li>Model Deployment</li></ul></article>
-<article class="stack-card"><span class="number">07 / APPS</span><h3>Mobile &amp; Application Development</h3><p>Aplicaciones multiplataforma e integración de servicios.</p><ul><li>Flutter</li><li>Dart</li><li>Firebase</li></ul></article>
-<article class="stack-card"><span class="number">08 / WORKFLOW</span><h3>Tools &amp; Environment</h3><p>Herramientas y entorno de desarrollo.</p><ul><li>Git</li><li>Linux</li><li>Bash</li><li>Cloud tooling</li><li>Development workflows</li></ul></article>
+<article class="stack-card"><span class="number">01 / CORE</span><h3>Backend &amp; Programming</h3><p data-i18n="text.34">Construcción de servicios, lógica de aplicación e integraciones.</p><ul><li>Python</li><li>Java</li><li>JavaScript</li><li>Dart</li><li>SQL</li><li class="key">REST APIs</li></ul></article>
+<article class="stack-card ai-stack"><span class="number">02 / AI ENGINEERING</span><h3>AI &amp; Generative AI</h3><p data-i18n="text.35">Machine Learning aplicado, IA generativa, agentes y automatización inteligente.</p><ul><li>Artificial Intelligence</li><li>Machine Learning</li><li>XGBoost</li><li>Generative AI</li><li class="key">LLMs</li><li class="key">OpenAI</li><li class="key">LangChain</li><li class="key">AI Agents</li><li>Agentic Systems</li><li>AI Automation</li><li>Knowledge Vectorization</li></ul></article>
+<article class="stack-card"><span class="number">03 / DATA</span><h3>Databases &amp; Data</h3><p data-i18n="text.36">Persistencia relacional, NoSQL y tecnologías de datos.</p><ul><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li class="key">Neo4j</li><li>Firebase</li></ul></article>
+<article class="stack-card"><span class="number">04 / DELIVERY</span><h3>DevOps, Automation &amp; CI/CD</h3><p data-i18n="text.37">Automatización de la entrega y operaciones de desarrollo.</p><ul><li class="key">Docker</li><li>Docker Compose</li><li class="key">GitHub Actions</li><li>GitLab CI/CD</li><li>Jenkins</li><li>CI/CD Pipelines</li><li>Workflow Automation</li><li>Infrastructure as Code</li></ul></article>
+<article class="stack-card"><span class="number">05 / PLATFORM</span><h3>Cloud &amp; Infrastructure</h3><p data-i18n="text.38">Entornos cloud, infraestructura y sistemas.</p><ul><li class="key">AWS</li><li class="key">Terraform</li><li class="key">Cloudflare</li><li>Azure</li><li>Google Cloud</li><li>Linux</li><li>Bash</li></ul></article>
+<article class="stack-card"><span class="number">06 / MODEL OPS</span><h3>MLOps &amp; Data Engineering</h3><p data-i18n="text.39">Ciclo de vida, experimentación y entrega de modelos.</p><ul><li>MLflow</li><li>DVC</li><li>Model Lifecycle</li><li>Experiment Tracking</li><li>Data Pipelines</li><li>Model Deployment</li></ul></article>
+<article class="stack-card"><span class="number">07 / APPS</span><h3>Mobile &amp; Application Development</h3><p data-i18n="text.40">Aplicaciones multiplataforma e integración de servicios.</p><ul><li>Flutter</li><li>Dart</li><li>Firebase</li></ul></article>
+<article class="stack-card"><span class="number">08 / WORKFLOW</span><h3>Tools &amp; Environment</h3><p data-i18n="text.41">Herramientas y entorno de desarrollo.</p><ul><li>Git</li><li>Linux</li><li>Bash</li><li>Cloud tooling</li><li>Development workflows</li></ul></article>
 </div>
 </div>
 </section>
@@ -208,40 +209,40 @@
 <div class="head reveal">
 <span class="eyebrow">05 / Selected work</span>
 <div>
-<h2>Proyectos públicos seleccionados.</h2>
-<p class="copy">Casos basados en la información disponible en los repositorios públicos; no se atribuyen métricas o demos no documentadas.</p>
+<h2 data-i18n="text.42">Proyectos públicos seleccionados.</h2>
+<p class="copy" data-i18n="text.43">Casos basados en la información disponible en los repositorios públicos; no se atribuyen métricas o demos no documentadas.</p>
 </div>
 </div>
 <div class="projects reveal">
 <article class="project featured">
 <span class="kicker">Machine learning · Docker</span>
-<h3>Predicción de precios de coches</h3>
-<p>Aplicación para estimar precios de vehículos de segunda mano. Combina XGBoost, un frontend Flutter y un entorno Docker.</p>
+<h3 data-i18n="text.44">Predicción de precios de coches</h3>
+<p data-i18n="text.45">Aplicación para estimar precios de vehículos de segunda mano. Combina XGBoost, un frontend Flutter y un entorno Docker.</p>
 <dl>
-<dt>Problema</dt>
-<dd>Estimar precios de coches de segunda mano.</dd>
-<dt>Solución</dt>
-<dd>Modelo de Machine Learning con XGBoost y aplicación Flutter.</dd>
-<dt>Decisión</dt>
-<dd>Docker para un entorno reproducible.</dd>
+<dt data-i18n="text.46">Problema</dt>
+<dd data-i18n="text.49">Estimar precios de coches de segunda mano.</dd>
+<dt data-i18n="text.47">Solución</dt>
+<dd data-i18n="text.50">Modelo de Machine Learning con XGBoost y aplicación Flutter.</dd>
+<dt data-i18n="text.48">Decisión</dt>
+<dd data-i18n="text.51">Docker para un entorno reproducible.</dd>
 </dl>
-<a class="btn" href="https://github.com/Rafa-PG-Dev/prediccion_coches" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+<a class="btn" href="https://github.com/Rafa-PG-Dev/prediccion_coches" target="_blank" rel="noopener noreferrer" data-i18n="text.52">Ver repositorio ↗</a>
 </article>
 <article class="project">
 <span class="kicker">Flutter · Firebase</span>
-<h3>Control gráfico de KPI</h3>
-<p>Aplicación de control visual mediante gráficos de parámetros KPI, desarrollada principalmente en Dart.</p>
+<h3 data-i18n="text.53">Control gráfico de KPI</h3>
+<p data-i18n="text.54">Aplicación de control visual mediante gráficos de parámetros KPI, desarrollada principalmente en Dart.</p>
 <i class="tag">Flutter</i>
 <i class="tag">Firebase</i>
-<a class="btn" href="https://github.com/Rafa-PG-Dev/Control_Gr-fico_KPI-s" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+<a class="btn" href="https://github.com/Rafa-PG-Dev/Control_Gr-fico_KPI-s" target="_blank" rel="noopener noreferrer" data-i18n="text.52">Ver repositorio ↗</a>
 </article>
 <article class="project">
 <span class="kicker">Mobile development</span>
-<h3>Control de stock</h3>
-<p>Sistema de gestión de stock para empresas, desarrollado principalmente con Dart.</p>
+<h3 data-i18n="text.55">Control de stock</h3>
+<p data-i18n="text.56">Sistema de gestión de stock para empresas, desarrollado principalmente con Dart.</p>
 <i class="tag">Flutter</i>
 <i class="tag">Dart</i>
-<a class="btn" href="https://github.com/Rafa-PG-Dev/Control_stock" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+<a class="btn" href="https://github.com/Rafa-PG-Dev/Control_stock" target="_blank" rel="noopener noreferrer" data-i18n="text.52">Ver repositorio ↗</a>
 </article>
 </div>
 </div>
@@ -251,26 +252,26 @@
 <div class="head reveal">
 <span class="eyebrow">06 / Path</span>
 <div>
-<h2>Experiencia y formación.</h2>
-<p class="copy">Trayectoria profesional en software, IA aplicada, automatización e infraestructura; ordenada de más reciente a más antigua.</p>
+<h2 data-i18n="text.57">Experiencia y formación.</h2>
+<p class="copy" data-i18n="text.58">Trayectoria profesional en software, IA aplicada, automatización e infraestructura; ordenada de más reciente a más antigua.</p>
 </div>
 </div>
-<p class="career-label">Experiencia profesional</p>
+<p class="career-label" data-i18n="text.59">Experiencia profesional</p>
 <div class="timeline reveal">
-<article class="event current"><div class="date">Nov. 2026<br>— Actualidad</div><div><h3>AI Engineer · Analyst</h3><p class="meta">Accenture · Málaga, España · Híbrido</p>
-<p>Participo en equipos orientados al desarrollo de soluciones agénticas, combinando ingeniería de software, automatización y prácticas de operación de sistemas de IA.</p>
+<article class="event current"><div class="date" data-i18n="text.60">Nov. 2026<br>— Actualidad</div><div><h3>AI Engineer · Analyst</h3><p class="meta" data-i18n="text.61">Accenture · Málaga, España · Híbrido</p>
+<p data-i18n="text.62">Participo en equipos orientados al desarrollo de soluciones agénticas, combinando ingeniería de software, automatización y prácticas de operación de sistemas de IA.</p>
 <ul>
-<li>Desarrollo e implementación de arquitecturas basadas en agentes mediante harnesses agénticos.</li>
-<li>Aplicación de prácticas SDD y buenas prácticas de desarrollo para construir soluciones estructuradas y mantenibles.</li>
-<li>Integración de automatizaciones y prácticas DevOps y LLMOps en el ciclo de desarrollo y entrega de soluciones agénticas.</li>
+<li data-i18n="text.63">Desarrollo e implementación de arquitecturas basadas en agentes mediante harnesses agénticos.</li>
+<li data-i18n="text.64">Aplicación de prácticas SDD y buenas prácticas de desarrollo para construir soluciones estructuradas y mantenibles.</li>
+<li data-i18n="text.65">Integración de automatizaciones y prácticas DevOps y LLMOps en el ciclo de desarrollo y entrega de soluciones agénticas.</li>
 </ul>
 <i class="tag">Agentic Systems</i><i class="tag">Agent Harnesses</i><i class="tag">SDD</i><i class="tag">Automation</i><i class="tag">DevOps</i><i class="tag">LLMOps</i>
 </div></article>
-<article class="event"><div class="date">Jun. 2025<br>— Nov. 2026</div><div><h3>DevOps / Programador de Agentes de IA</h3><p class="meta">Roomdoo · Remoto</p><ul><li>Desarrollo de agentes de IA con LangChain y OpenAI integrados en flujos de producción.</li><li>Pipelines CI/CD y automatizaciones con AWS y GitHub Actions.</li><li>Infraestructura como código con Terraform y vectorización automática de bases de conocimiento.</li></ul><i class="tag">Python</i><i class="tag">LangChain</i><i class="tag">OpenAI</i><i class="tag">AWS</i><i class="tag">GitHub Actions</i><i class="tag">Terraform</i></div></article>
-<article class="event"><div class="date">Mar. 2025<br>— Jun. 2025</div><div><h3>DevOps / Programador Full Stack</h3><p class="meta">Zaitec · Remoto</p><ul><li>Desarrollo y despliegue de aplicaciones móviles multiplataforma.</li><li>Integraciones con Firebase y REST APIs.</li><li>Pipelines CI/CD y automatización del ciclo de desarrollo y despliegue con GitHub Actions.</li></ul><i class="tag">Flutter</i><i class="tag">Dart</i><i class="tag">Firebase</i><i class="tag">REST APIs</i><i class="tag">GitHub Actions</i><i class="tag">CI/CD</i></div></article>
+<article class="event"><div class="date">Jun. 2025<br>— Nov. 2026</div><div><h3 data-i18n="text.66">DevOps / Programador de Agentes de IA</h3><p class="meta" data-i18n="text.67">Roomdoo · Remoto</p><ul><li data-i18n="text.68">Desarrollo de agentes de IA con LangChain y OpenAI integrados en flujos de producción.</li><li data-i18n="text.69">Pipelines CI/CD y automatizaciones con AWS y GitHub Actions.</li><li data-i18n="text.70">Infraestructura como código con Terraform y vectorización automática de bases de conocimiento.</li></ul><i class="tag">Python</i><i class="tag">LangChain</i><i class="tag">OpenAI</i><i class="tag">AWS</i><i class="tag">GitHub Actions</i><i class="tag">Terraform</i></div></article>
+<article class="event"><div class="date">Mar. 2025<br>— Jun. 2025</div><div><h3 data-i18n="text.71">DevOps / Programador Full Stack</h3><p class="meta" data-i18n="text.72">Zaitec · Remoto</p><ul><li data-i18n="text.73">Desarrollo y despliegue de aplicaciones móviles multiplataforma.</li><li data-i18n="text.74">Integraciones con Firebase y REST APIs.</li><li data-i18n="text.75">Pipelines CI/CD y automatización del ciclo de desarrollo y despliegue con GitHub Actions.</li></ul><i class="tag">Flutter</i><i class="tag">Dart</i><i class="tag">Firebase</i><i class="tag">REST APIs</i><i class="tag">GitHub Actions</i><i class="tag">CI/CD</i></div></article>
 </div>
-<p class="career-label">Formación académica</p>
-<div class="grid2 reveal"><article class="card"><h3>Máster en Big Data e Inteligencia Artificial</h3><p>UDIMA · Finalizado</p></article><article class="card"><h3>Desarrollo de Aplicaciones Multiplataforma (DAM)</h3><p>MEDAC</p></article></div>
+<p class="career-label" data-i18n="text.76">Formación académica</p>
+<div class="grid2 reveal"><article class="card"><h3 data-i18n="text.77">Máster en Big Data e Inteligencia Artificial</h3><p data-i18n="text.78">UDIMA · Finalizado</p></article><article class="card"><h3 data-i18n="text.79">Desarrollo de Aplicaciones Multiplataforma (DAM)</h3><p>MEDAC</p></article></div>
 </div>
 </section>
 <section class="section" id="certificaciones">
@@ -278,43 +279,43 @@
 <div class="head reveal">
 <span class="eyebrow">07 / Certifications</span>
 <div>
-<h2>Certificaciones y acreditaciones.</h2>
-<p class="copy">Credenciales y badges obtenidos en formación técnica y plataformas profesionales. Se conservan los nombres oficiales y los identificadores disponibles.</p>
+<h2 data-i18n="text.80">Certificaciones y acreditaciones.</h2>
+<p class="copy" data-i18n="text.81">Credenciales y badges obtenidos en formación técnica y plataformas profesionales. Se conservan los nombres oficiales y los identificadores disponibles.</p>
 </div>
 </div>
 <div class="credential-groups reveal">
-<section class="credential-group"><div class="credential-group-head"><h3>AI &amp; Agentic Systems</h3><span class="credential-count">8 CREDENCIALES</span></div><div class="credentials">
-<article class="credential"><span class="credential-mark">UDACITY · DECEMBER 2026</span><h4>AI Agents with LangChain and LangGraph</h4><p><a href="https://www.udacity.com/certificate/e/c604bff5-e1cc-4a41-81f4-91271d0b46e7" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
-<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>LangChain Agentic AI Fundamentals</h4><p><a href="https://www.udacity.com/certificate/e/7221f364-b60f-405e-adc4-1c12421aeccf" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
-<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>Model Context Protocol (MCP)</h4><p><a href="https://www.udacity.com/certificate/e/57c6c1b1-85d3-4b69-b4aa-9d015afd28a6" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
-<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>Generative AI Fundamentals</h4><p><a href="https://www.udacity.com/certificate/e/eb63ce34-94e8-4aa3-81df-e9d38c6a81a8" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<section class="credential-group"><div class="credential-group-head"><h3>AI &amp; Agentic Systems</h3><span class="credential-count" data-i18n="text.82">8 CREDENCIALES</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">UDACITY · DECEMBER 2026</span><h4>AI Agents with LangChain and LangGraph</h4><p><a href="https://www.udacity.com/certificate/e/c604bff5-e1cc-4a41-81f4-91271d0b46e7" target="_blank" rel="noopener noreferrer" data-i18n="text.87">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>LangChain Agentic AI Fundamentals</h4><p><a href="https://www.udacity.com/certificate/e/7221f364-b60f-405e-adc4-1c12421aeccf" target="_blank" rel="noopener noreferrer" data-i18n="text.87">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>Model Context Protocol (MCP)</h4><p><a href="https://www.udacity.com/certificate/e/57c6c1b1-85d3-4b69-b4aa-9d015afd28a6" target="_blank" rel="noopener noreferrer" data-i18n="text.87">Mostrar credencial ↗</a></p></article>
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>Generative AI Fundamentals</h4><p><a href="https://www.udacity.com/certificate/e/eb63ce34-94e8-4aa3-81df-e9d38c6a81a8" target="_blank" rel="noopener noreferrer" data-i18n="text.87">Mostrar credencial ↗</a></p></article>
 <article class="credential"><span class="credential-mark">SKILLSOFT · NOVEMBER 2026</span><h4>Generative AI APIs for Practical Applications: An Introduction</h4><p>ID · 200094383</p></article>
 <article class="credential"><span class="credential-mark">AWS · JUNE 2026</span><h4>AWS Generative AI Architect - Cloud Quest Certification Badge</h4></article>
 <article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Generative AI Practitioner – Cloud Quest Certification Badge</h4><p>ID · 7d562fc3-3909-4552-8960-f5805437b836</p></article>
 <article class="credential"><span class="credential-mark">UDACITY · OCTOBER 2026</span><h4>Agentic Thinking 101</h4></article>
 </div></section>
-<section class="credential-group"><div class="credential-group-head"><h3>Machine Learning &amp; MLOps</h3><span class="credential-count">3 CREDENCIALES</span></div><div class="credentials">
-<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>LLMOps: Building Real-World Applications With Large Language Models</h4><p><a href="https://www.udacity.com/certificate/e/61b5eecb-3855-4a87-80aa-6b03b022ce48" target="_blank" rel="noopener noreferrer">Mostrar credencial ↗</a></p></article>
+<section class="credential-group"><div class="credential-group-head"><h3>Machine Learning &amp; MLOps</h3><span class="credential-count" data-i18n="text.83">3 CREDENCIALES</span></div><div class="credentials">
+<article class="credential"><span class="credential-mark">UDACITY · NOVEMBER 2026</span><h4>LLMOps: Building Real-World Applications With Large Language Models</h4><p><a href="https://www.udacity.com/certificate/e/61b5eecb-3855-4a87-80aa-6b03b022ce48" target="_blank" rel="noopener noreferrer" data-i18n="text.87">Mostrar credencial ↗</a></p></article>
 <article class="credential"><span class="credential-mark">SKILLSOFT · NOVEMBER 2026</span><h4>Cloud Computing and MLOps: Introduction to MLOps</h4><p>ID · 201811505</p></article>
 <article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Machine Learning - Cloud Quest Certification Badge</h4></article>
 </div></section>
-<section class="credential-group"><div class="credential-group-head"><h3>Security &amp; AI Governance</h3><span class="credential-count">1 CREDENCIAL</span></div><div class="credentials">
+<section class="credential-group"><div class="credential-group-head"><h3>Security &amp; AI Governance</h3><span class="credential-count" data-i18n="text.84">1 CREDENCIAL</span></div><div class="credentials">
 <article class="credential"><span class="credential-mark">AWS · NOVEMBER 2026</span><h4>Security, Compliance, and Governance for AI Solutions</h4></article>
 </div></section>
-<section class="credential-group"><div class="credential-group-head"><h3>Cloud &amp; AWS</h3><span class="credential-count">4 CREDENCIALES</span></div><div class="credentials">
+<section class="credential-group"><div class="credential-group-head"><h3>Cloud &amp; AWS</h3><span class="credential-count" data-i18n="text.85">4 CREDENCIALES</span></div><div class="credentials">
 <article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Serverless Developer - Cloud Quest Certification Badge</h4></article>
 <article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Networking Practitioner – Cloud Quest Certification Badge</h4><p>ID · 7f0c6b44-e4f8-4d11-9370-1ede2b404cb7</p></article>
 <article class="credential"><span class="credential-mark">AWS · MAY 2026</span><h4>AWS Solutions Architect - Cloud Quest Training Badge</h4></article>
 <article class="credential"><span class="credential-mark">AWS · JUNE 2025</span><h4>AWS Cloud Quest: Cloud Practitioner</h4></article>
 </div></section>
-<section class="credential-group"><div class="credential-group-head"><h3>Graph Databases &amp; Neo4j</h3><span class="credential-count">2 CREDENCIALES</span></div><div class="credentials">
+<section class="credential-group"><div class="credential-group-head"><h3>Graph Databases &amp; Neo4j</h3><span class="credential-count" data-i18n="text.86">2 CREDENCIALES</span></div><div class="credentials">
 <article class="credential"><span class="credential-mark">NEO4J · NOVEMBER 2026</span><h4>Graph Data Modeling Fundamentals</h4><p>ID · eedcbecb-3cbb-4710-ac5d-978fa4e469c1</p></article>
 <article class="credential"><span class="credential-mark">NEO4J · NOVEMBER 2026</span><h4>Cypher Fundamentals</h4><p>ID · 9abf238e-38fc-4747-bdea-96b57285efc5</p></article>
 </div></section>
-<section class="credential-group"><div class="credential-group-head"><h3>Emerging Technologies</h3><span class="credential-count">1 CREDENCIAL</span></div><div class="credentials">
+<section class="credential-group"><div class="credential-group-head"><h3>Emerging Technologies</h3><span class="credential-count" data-i18n="text.84">1 CREDENCIAL</span></div><div class="credentials">
 <article class="credential"><span class="credential-mark">UDACITY · OCTOBER 2026</span><h4>TQ Physical AI</h4></article>
 </div></section>
-<section class="credential-group"><div class="credential-group-head"><h3>Programming &amp; Software Development</h3><span class="credential-count">1 CREDENCIAL</span></div><div class="credentials">
+<section class="credential-group"><div class="credential-group-head"><h3>Programming &amp; Software Development</h3><span class="credential-count" data-i18n="text.84">1 CREDENCIAL</span></div><div class="credentials">
 <article class="credential"><span class="credential-mark">OPENEDG PYTHON INSTITUTE</span><h4>Programming Essentials in Python</h4></article>
 </div></section>
 </div>
@@ -322,13 +323,13 @@
 </section>
 <section class="shell contact reveal" id="contacto">
 <span class="eyebrow">08 / Contact</span>
-<h2>Hablemos de lo que quieres construir.</h2>
-<p>Puedes encontrarme en GitHub y LinkedIn, o escribirme directamente por correo.</p>
+<h2 data-i18n="text.88">Hablemos de lo que quieres construir.</h2>
+<p data-i18n="text.89">Puedes encontrarme en GitHub y LinkedIn, o escribirme directamente por correo.</p>
 <div class="cta">
-<a class="btn primary" href="mailto:rafaportillog98@gmail.com">Escribir un email</a>
+<a class="btn primary" href="mailto:rafaportillog98@gmail.com" data-i18n="text.90">Escribir un email</a>
 <a class="btn" href="https://www.linkedin.com/in/rafael-portillo-garc%C3%ADa-01241533a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 <a class="btn" href="https://github.com/Rafa-PG-Dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-<a class="btn" href="CV_Rafa.pdf" download>CV en PDF ↓</a>
+<a class="btn" href="CV_Rafa.pdf" download data-i18n="text.91">CV en PDF ↓</a>
 </div>
 </section>
 </main>
@@ -336,18 +337,19 @@
 <div class="shell foot">
 <span>© <span id="year">
 </span> Rafael Portillo García</span>
-<span>Diseñado y desarrollado para la web abierta</span>
+<span data-i18n="text.92">Diseñado y desarrollado para la web abierta</span>
 </div>
 </footer>
 <script>
 const root=document.documentElement,theme=document.querySelector('#theme');
+const uiText=(es,en)=>root.lang==='en'?en:es;
 const savedTheme=localStorage.getItem('portfolio-theme');
-function setTheme(value){root.dataset.theme=value;theme.setAttribute('aria-label',value==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro');localStorage.setItem('portfolio-theme',value)}
+function setTheme(value){root.dataset.theme=value;theme.setAttribute('aria-label',value==='dark'?uiText('Cambiar a tema claro','Switch to light theme'):uiText('Cambiar a tema oscuro','Switch to dark theme'));localStorage.setItem('portfolio-theme',value)}
 setTheme(savedTheme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 theme.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
 const menuToggle=document.querySelector('#menu-toggle'),navLinks=document.querySelector('#nav-links');
-function closeMenu(){navLinks.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='Menú'}
-menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';navLinks.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'Cerrar':'Menú'});
+function closeMenu(){navLinks.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent=uiText('Menú','Menu')}
+menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';navLinks.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?uiText('Cerrar','Close'):uiText('Menú','Menu')});
 navLinks.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){closeMenu();menuToggle.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.nav'))closeMenu()});
@@ -356,5 +358,6 @@ const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(
 navLinks.querySelectorAll('a').forEach(link=>{const section=document.querySelector(link.hash);if(section)navObserver.observe(section)});
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>o.observe(e));document.querySelector('#year').textContent=new Date().getFullYear();
 </script>
+<script src="translations.js"></script>
 </body>
 </html>
