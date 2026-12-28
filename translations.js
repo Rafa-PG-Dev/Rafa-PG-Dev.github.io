@@ -92,7 +92,12 @@
   "text.89": "Find me on GitHub and LinkedIn, or get in touch by email.",
   "text.90": "Send an email",
   "text.91": "PDF résumé ↓",
-  "text.92": "Designed and built for the open web"
+  "text.92": "Designed and built for the open web",
+  "email.close": "Close",
+  "email.title": "Let’s talk by email.",
+  "email.description": "Copy my address or open it in your email app.",
+  "email.copy": "Copy address",
+  "email.open": "Open email app"
 };
   const elements = [...document.querySelectorAll('[data-i18n]')];
   const spanish = new Map(elements.map(element => [element, element.innerHTML]));
