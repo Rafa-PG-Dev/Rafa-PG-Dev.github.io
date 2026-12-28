@@ -138,10 +138,39 @@ html[data-theme="light"] .featured { background: linear-gradient(115deg,#83c95a1
 }
 
 /* Language selector uses native keyboard and touch interactions. */
-.language-select { border-radius: 9px; padding: 0 .45rem; background: var(--b); cursor: pointer; }
+.controls { align-items: center; }
+.language-picker { position: relative; display: inline-flex; flex-shrink: 0; color: var(--m); }
+.language-picker::after { content: ''; position: absolute; right: 12px; top: 17px; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); pointer-events: none; }
+.language-select { appearance: none; -webkit-appearance: none; color-scheme: dark; display: block; width: 68px; height: 44px; margin: 0; padding: 0 27px 0 12px; border: 1px solid #5e6c80; border-radius: 10px; background: var(--s); color: var(--t); font: 700 .76rem ui-monospace, monospace; line-height: normal; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.language-select option { background: var(--s); color: var(--t); }
+.language-select:hover { border-color: var(--a); }
 .language-select:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+.language-picker:focus-within::after { color: var(--a); }
+html[data-theme="light"] .language-select { color-scheme: light; border-color: #8792a2; }
+html[data-theme="light"] .language-select:hover { border-color: var(--a); }
+@media (forced-colors: active) {
+  .language-select { appearance: auto; padding: 0 6px; border-color: ButtonText; }
+  .language-picker::after { display: none; }
+}
 @media (max-width: 380px) {
   .controls { gap: .3rem; }
   .menu-toggle { padding: 0 .55rem; }
   .brand { font-size: 1.15rem; }
+}
+
+/* Contact works even when no default mail application is configured. */
+.email-dialog { width: min(520px, calc(100% - 2rem)); max-height: calc(100svh - 2rem); overflow-y: auto; margin: auto; padding: 1.75rem; border: 1px solid var(--line); border-radius: 16px; background: var(--s); color: var(--t); box-shadow: 0 24px 80px #0005; }
+.email-dialog::backdrop { background: #0009; backdrop-filter: blur(4px); }
+.email-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.email-dialog h2 { font-size: 2rem; margin-bottom: 1rem; }
+.email-dialog p { color: var(--m); }
+.email-close { min-height: 40px; padding: .4rem .8rem; background: transparent; color: var(--m); font-family: inherit; cursor: pointer; }
+.email-address { width: 100%; padding: .85rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--b); color: var(--t); font: .9rem ui-monospace, monospace; }
+.email-address:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+.email-dialog .cta { margin-top: 1rem; }
+.email-dialog button { font-family: inherit; cursor: pointer; }
+.email-copy-status { min-height: 2.8em; margin-bottom: 0; font-size: .82rem; }
+@media (max-width: 380px) {
+  .email-dialog { padding: 1.2rem; }
+  .email-address { font-size: .78rem; padding: .85rem .5rem; }
 }
